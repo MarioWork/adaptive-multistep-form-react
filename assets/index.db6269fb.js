@@ -241,11 +241,11 @@ Error generating stack: `+l.message+`
     }
   }
 
-  main {
+  > main {
     width: 100%;
     min-height: 80%;
     max-height: 80%;
-    overflow-y: scroll;
+    overflow-y: auto;
   }
 
   footer {
