@@ -1,123 +1,62 @@
 # Adaptive Multi-Step Form
 
-This project consists of a multi-step form that adapts itself by reading a structure file with all the information.
+A React form that builds itself from a JSON file. Change the JSON, and the steps, questions and inputs change with it.
 
-## Form Json File Structure
+**[Try the live demo](https://mariowork.github.io/adaptive-multistep-form-react/)** (nothing you type is stored)
 
-- form
+| Text and dates | Yes / no and numbers | The answers |
+| --- | --- | --- |
+| ![A step with text and date questions](docs/screenshots/text-and-date.webp) | ![A step with yes or no buttons and a number](docs/screenshots/boolean-and-number.webp) | ![The last screen, listing the answers](docs/screenshots/answers.webp) |
 
-  - id - The unique identifier of the form (Required)
-  - title - The title for the form (Required)
-  - description - The description for the form (Optional)
-  - groups - Array of object type "group" (Required)
-  - outro - Object of type "outro"
+## Features
 
-- group
+- One step per group of questions, with Previous and Next.
+- Next stays off until every question in the step has an answer.
+- Answers are kept when you go back.
+- Four question types: `text`, `number`, `date` and `boolean`.
 
-  - id - The unique identifier of the form (Required)
-  - title - The title of the group (Required)
-  - description - The description of the group (Optional)
-  - questions - Array of object type "question"
+## The JSON file
 
-- question
-
-  - id - The unique identifier of the question (Required)
-  - title - The title of the question (Required)
-  - description - The description of the question (Optional)
-  - type - One of the questions types allowed in string form (Required)
-
-- Question Types Allowed
-  - text - For all questions that need a text spelling answer
-  - number - For all questions that need a number input
-  - date - For all questions that need a date type of input
-  - boolean - For all questions that need a "yes" or "no" answer
-
-### Json Example
+The form is described in [`data/form.json`](data/form.json):
 
 ```json
 {
   "form": {
     "id": 1,
     "title": "Personal Info",
-    "description": "( This is form was created to gather basic personal info )",
     "groups": [
       {
         "id": 1,
         "title": "Basic Info",
-        "description": "( Please answer the questions bellow )",
         "questions": [
-          {
-            "id": 1,
-            "title": "What is your first name?",
-            "description": "(Please enter only your first name)",
-            "type": "text"
-          },
+          { "id": 1, "title": "What is your first name?", "type": "text" },
           { "id": 2, "title": "When were you born?", "type": "date" }
-        ]
-      },
-      {
-        "id": 2,
-        "title": "Users Family Situation",
-        "description": "( Please answer the questions bellow about your family situation )",
-        "questions": [
-          {
-            "id": 3,
-            "title": "Do you live with your family?",
-            "description": "( Select the proper answer )",
-            "type": "boolean"
-          },
-          {
-            "id": 4,
-            "title": "With how many family members do you live with?",
-            "type": "number"
-          }
         ]
       }
     ],
-    "outro": {
-      "title": "Thank you for completing the form!",
-      "description": "Please press submit, to submit your answers!"
-    }
+    "outro": { "title": "Thank you!", "description": "Press submit to see your answers." }
   }
 }
 ```
 
-## UI Images
+The form and its groups can also have a `description`.
 
-<img width="1716" alt="Screenshot 2022-12-21 at 00 34 00" src="https://user-images.githubusercontent.com/47696178/208800682-aaf24150-f151-4b37-912f-a4f48f6a7728.png">
-<img width="1728" alt="Screenshot 2022-12-21 at 00 34 20" src="https://user-images.githubusercontent.com/47696178/208800700-c5814dac-b785-469f-95ee-9326d7fe582b.png">
-<img width="1728" alt="Screenshot 2022-12-21 at 00 34 35" src="https://user-images.githubusercontent.com/47696178/208800716-19f546bf-5f38-46e3-a09b-d09b24d947c8.png">
-<img width="1728" alt="Screenshot 2022-12-21 at 00 43 47" src="https://user-images.githubusercontent.com/47696178/208800829-f838c4a9-e107-462d-9a92-d33c240a452e.png">
+**Known issue:** the last group is skipped, so its questions are never shown.
 
-
-
-
-## How to run this project
+## Run it
 
 ```bash
- git clone "project link"
-
- cd adaptive-multistep-form-react
-
- npm install
-
- npm run dev
+git clone https://github.com/MarioWork/adaptive-multistep-form-react.git
+cd adaptive-multistep-form-react
+npm install
+npm run dev
 ```
 
-## Technologies
+## Built with
 
-- Javascript
-- VsCode
-- Html
-- CSS
-- React
-- JSX
-- Json
-- Custom Hooks
-- Styled-Components
-- React Context
-- React PropTypes
+React 18, styled-components and Vite. The step logic is one custom hook,
+[`use-multi-step-form.js`](src/hooks/use-multi-step-form.js), built on `useReducer`.
 
-## Collaborators
+## License
 
-[Mario Vieira](https://github.com/MarioWork)
+[MIT](LICENSE)
