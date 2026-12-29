@@ -2,52 +2,52 @@
   "form": {
     "id": 1,
     "title": "Personal Info",
-    "description": "( This is form was created to gather basic personal info )",
+    "description": "A short form to gather basic personal info",
     "groups": [
       {
         "id": 1,
         "title": "Basic Info",
-        "description": "( Please answer the questions bellow )",
+        "description": "Please answer the questions below",
         "questions": [
           {
             "id": 1,
             "title": "What is your first name?",
-            "description": "(Please enter only your first name)",
+            "description": "Only your first name",
             "type": "text"
           },
           {
             "id": 2,
             "title": "What is your last name?",
-            "description": "(Please enter only your last name)",
+            "description": "Only your last name",
             "type": "text"
           },
-          { "id": 3, "title": "What is your mothers name?", "type": "text" },
-          { "id": 4, "title": "What is your fathers name?", "type": "text" },
+          { "id": 3, "title": "What is your mother's name?", "type": "text" },
+          { "id": 4, "title": "What is your father's name?", "type": "text" },
           { "id": 5, "title": "What is your favorite color?", "type": "text" },
           { "id": 6, "title": "When were you born?", "type": "date" }
         ]
       },
       {
         "id": 2,
-        "title": "Users Family Situation",
-        "description": "( Please answer the questions bellow about your family situation )",
+        "title": "Your Family",
+        "description": "Please answer the questions below about your family",
         "questions": [
           {
             "id": 4,
             "title": "Do you live with your family?",
-            "description": "( Select the proper answer )",
+            "description": "Choose one",
             "type": "boolean"
           },
           {
             "id": 5,
-            "title": "With how many family members do you live with?",
+            "title": "How many family members do you live with?",
             "type": "number"
           }
         ]
       },
       {
         "id": 3,
-        "title": "Current Users  Situation",
+        "title": "Your Current Situation",
         "questions": [
           {
             "id": 6,
@@ -64,7 +64,7 @@
     ],
     "outro": {
       "title": "Thank you for completing the form!",
-      "description": "Please press submit, to submit your answers!"
+      "description": "Press Submit to see your answers."
     }
   }
 }
